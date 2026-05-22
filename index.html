@@ -1178,6 +1178,73 @@
     transform: translateY(0);
   }
 
+  /* ===================== HAMBURGER + MOBILE MENU ===================== */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    background: none;
+    border: none;
+    justify-self: end;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--navy);
+    transition: all 0.3s var(--ease);
+  }
+
+  .nav-mobile {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--paper);
+    z-index: 200;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 40px 30px;
+  }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile a {
+    font-family: var(--serif-display);
+    font-size: 36px;
+    letter-spacing: 0.06em;
+    color: var(--navy);
+    transition: color 0.3s var(--ease);
+  }
+  .nav-mobile a:hover { color: var(--gold-deep); }
+  .nav-mobile .mob-cta {
+    margin-top: 12px;
+    background: var(--navy);
+    color: var(--cream) !important;
+    padding: 16px 48px;
+    font-family: var(--sans);
+    font-size: 11px !important;
+    letter-spacing: 0.3em !important;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .nav-mobile-close {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    font-size: 26px;
+    color: var(--navy);
+    cursor: pointer;
+    background: none;
+    border: none;
+    opacity: 0.45;
+    transition: opacity 0.3s;
+    line-height: 1;
+  }
+  .nav-mobile-close:hover { opacity: 1; }
+
   /* ===================== RESPONSIVE ===================== */
   @media (max-width: 1024px) {
     section { padding: 90px 30px; }
@@ -1186,7 +1253,7 @@
     .topbar-inner { padding: 0 30px; }
 
     .search { grid-template-columns: 1fr 1fr; }
-    .search-btn { grid-column: span 2; padding: 18px; }
+    .search-btn { grid-column: span 2; padding: 18px; justify-content: center; }
 
     .destinos-grid { grid-template-columns: 1fr; }
     .destino.tall, .destino.wide, .destino.third, .destino.half {
@@ -1209,18 +1276,93 @@
   }
 
   @media (max-width: 640px) {
-    section { padding: 70px 20px; }
+    section { padding: 64px 20px; }
+
+    /* Topbar */
     .topbar-links { display: none; }
     .topbar-inner { justify-content: center; padding: 0 20px; }
-    .nav-inner { padding: 16px 20px; }
-    .hero-inner { padding: 60px 20px; }
-    .hero { min-height: 88vh; }
-    .destinos-header { grid-template-columns: 1fr; }
-    .destinos-nav { flex-wrap: wrap; gap: 16px; }
-    .foot-inner { grid-template-columns: 1fr; gap: 36px; }
-    .nos-stats { grid-template-columns: 1fr; gap: 24px; }
-    .nos-stat { padding-right: 0; border-right: none !important; }
+    .topbar-msg { font-size: 10px; letter-spacing: 0.1em; text-align: center; }
+
+    /* Nav */
+    .nav-inner {
+      padding: 14px 20px;
+      grid-template-columns: 1fr auto;
+      gap: 0;
+    }
+    .logo { text-align: left; }
+    .logo-mark { font-size: 24px; letter-spacing: 0.22em; }
+    .logo-tag { display: none; }
+    .nav-left, .nav-right { display: none; }
+    .nav-toggle { display: flex; }
+
+    /* Hero */
+    .hero { min-height: 100svh; }
+    .hero-inner { padding: 80px 20px 100px; }
+    .hero-eyebrow { font-size: 10px; margin-bottom: 20px; }
+    .hero-sub { font-size: 17px; margin-bottom: 36px; }
+
+    /* Search: single column */
+    .search { grid-template-columns: 1fr; gap: 1px; }
+    .search-btn { grid-column: 1; padding: 20px; justify-content: center; }
+    .search-field { padding: 14px 18px; }
+    .search-field input,
+    .search-field select { font-size: 16px; }
+
+    /* Destinos */
+    .destinos-header { grid-template-columns: 1fr; gap: 24px; }
+    .destinos-nav { flex-wrap: wrap; gap: 10px; }
+    .destino.tall, .destino.wide, .destino.third, .destino.half { height: 320px; }
+    .destino-name { font-size: 26px; }
+    .destino-content { padding: 20px; }
+    .destino-region { font-size: 9px; }
+
+    /* Experiencias */
+    .exp-card { padding: 36px 24px; }
+    .exp-title { font-size: 24px; }
+
+    /* Paquetes */
+    .paq-img { height: 210px; }
+    .paq-body { padding: 28px 22px; }
+    .paq-title { font-size: 26px; }
+
+    /* Nosotros: deshabilitar posición absoluta de sub-imagen */
+    .nos-grid { grid-template-columns: 1fr; gap: 32px; }
+    .nos-img { height: auto; }
+    .nos-img-main { width: 100%; height: 260px; }
+    .nos-img-sub {
+      position: static;
+      width: 100%;
+      height: 160px;
+      margin-top: 12px;
+      border: 6px solid var(--paper);
+    }
+    .nos-img::before { display: none; }
+    .nos-content { padding-right: 0; }
+    .nos-stats { grid-template-columns: repeat(3, 1fr); gap: 0; padding: 28px 0; }
+    .nos-stat { padding-right: 12px; }
+    .nos-stat-num { font-size: 34px; }
+
+    /* Testimonios */
+    .testi-text { font-size: 20px; }
+
+    /* Journal */
+    .journal-grid { grid-template-columns: 1fr; }
+    .article-img-wrap { aspect-ratio: 16/9; }
+
+    /* CTA */
     .cta-btns { flex-direction: column; align-items: stretch; }
+    .btn { justify-content: center; padding: 18px 28px; }
+
+    /* Footer */
+    .foot-inner { grid-template-columns: 1fr; gap: 32px; }
+    .foot-bottom { flex-direction: column; text-align: center; gap: 16px; }
+  }
+
+  @media (max-width: 380px) {
+    .nos-stats { grid-template-columns: 1fr; gap: 20px; }
+    .nos-stat { border-right: none !important; padding-right: 0; }
+    .destino.tall, .destino.wide, .destino.third, .destino.half { height: 270px; }
+    .paq-img { height: 180px; }
   }
 </style>
 </head>
@@ -1255,8 +1397,22 @@
       <a href="#nosotros">Nosotros</a>
       <a href="#contacto" class="nav-cta">Reservar</a>
     </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<!-- ===================== MOBILE MENU ===================== -->
+<div class="nav-mobile" id="mobileMenu">
+  <button class="nav-mobile-close" id="mobileClose">✕</button>
+  <a href="#destinos"     class="mob-link">Destinos</a>
+  <a href="#experiencias" class="mob-link">Experiencias</a>
+  <a href="#paquetes"     class="mob-link">Paquetes</a>
+  <a href="#journal"      class="mob-link">Journal</a>
+  <a href="#nosotros"     class="mob-link">Nosotros</a>
+  <a href="#contacto"     class="mob-cta">Reservar</a>
+</div>
 
 <!-- ===================== HERO ===================== -->
 <section class="hero">
@@ -1815,6 +1971,23 @@
 </footer>
 
 <script>
+  // ===== MOBILE MENU =====
+  const mobileMenu = document.getElementById('mobileMenu');
+  document.getElementById('navToggle').addEventListener('click', () => {
+    mobileMenu.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('mobileClose').addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+  document.querySelectorAll('.mob-link, .mob-cta').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
   // ===== NAV SCROLL =====
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => {
