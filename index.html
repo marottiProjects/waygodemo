@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WAYGO — Experiencias que conectan</title>
+<meta name="description" content="WAYGO Travel Agency. Viajes curados, experiencias únicas. Diseñamos itinerarios irrepetibles." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     WAYGO — Editorial Luxury Travel
+     Paleta: Navy profundo + Oro champagne + Crema marfil
+     Fuentes: Italiana (display), Cormorant Garamond (serif), Inter (sans)
+     ============================================================ */
+
+  :root {
+    --navy:        #0E1F3A;
+    --navy-deep:   #08152A;
+    --navy-soft:   #1B2E4F;
+    --gold:        #C9A961;
+    --gold-soft:   #D8BC7C;
+    --gold-deep:   #A88643;
+    --cream:       #F4EEE4;
+    --cream-soft:  #FAF6EE;
+    --paper:       #FBF8F2;
+    --ink:         #1A1814;
+    --ink-soft:    #4A4640;
+    --muted:       #8A857C;
+    --line:        rgba(14, 31, 58, 0.12);
+    --line-gold:   rgba(201, 169, 97, 0.35);
+
+    --serif-display: 'Italiana', 'Cormorant Garamond', serif;
+    --serif:         'Cormorant Garamond', Georgia, serif;
+    --sans:          'Inter', -apple-system, sans-serif;
+
+    --ease:        cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--gold); color: var(--navy); }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  /* ===================== TOPBAR ===================== */
+  .topbar {
+    background: var(--navy-deep);
+    color: var(--cream);
+    padding: 10px 0;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 100;
+  }
+  .topbar-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar-msg { color: var(--gold-soft); font-weight: 400; }
+  .topbar-links { display: flex; gap: 28px; }
+  .topbar-links a {
+    color: var(--cream);
+    opacity: 0.75;
+    transition: opacity 0.3s var(--ease);
+    font-size: 11px;
+  }
+  .topbar-links a:hover { opacity: 1; color: var(--gold-soft); }
+
+  /* ===================== NAV ===================== */
+  .nav {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    transition: box-shadow 0.4s var(--ease);
+  }
+  .nav.scrolled { box-shadow: 0 1px 30px rgba(14, 31, 58, 0.06); }
+  .nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 22px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+  .nav-left { display: flex; gap: 36px; }
+  .nav-right { display: flex; gap: 36px; justify-content: flex-end; align-items: center; }
+  .nav a {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--navy);
+    font-weight: 500;
+    position: relative;
+    padding: 4px 0;
+    transition: color 0.3s var(--ease);
+  }
+  .nav a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.4s var(--ease);
+  }
+  .nav a:hover { color: var(--gold-deep); }
+  .nav a:hover::after { width: 100%; }
+
+  .logo {
+    text-align: center;
+    line-height: 1;
+  }
+  .logo-mark {
+    font-family: var(--serif-display);
+    font-size: 32px;
+    letter-spacing: 0.32em;
+    color: var(--navy);
+    padding-left: 0.32em;
+    font-weight: 400;
+  }
+  .logo-tag {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 10px;
+    letter-spacing: 0.45em;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .nav-cta {
+    background: var(--navy);
+    color: var(--cream) !important;
+    padding: 12px 26px !important;
+    border: 1px solid var(--navy);
+    transition: all 0.4s var(--ease) !important;
+  }
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    border-color: var(--gold);
+    color: var(--navy) !important;
+  }
+  .nav-cta::after { display: none; }
+
+  /* ===================== HERO ===================== */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    background:
+      linear-gradient(180deg, rgba(8,21,42,0.35) 0%, rgba(8,21,42,0.55) 100%),
+      url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=2400&q=80') center/cover no-repeat;
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(201,169,97,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(14,31,58,0.4) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  .hero-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease) 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: var(--serif-display);
+    font-size: clamp(56px, 9vw, 132px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    font-weight: 400;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 1.2s var(--ease) 0.4s forwards;
+  }
+  .hero-title em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold-soft);
+    font-size: 0.82em;
+  }
+
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: clamp(18px, 1.6vw, 22px);
+    font-weight: 300;
+    max-width: 540px;
+    line-height: 1.55;
+    margin-bottom: 56px;
+    color: var(--cream-soft);
+    opacity: 0;
+    animation: fadeUp 1.2s var(--ease) 0.6s forwards;
+  }
+
+  /* Search Bar */
+  .search {
+    background: rgba(251, 248, 242, 0.97);
+    backdrop-filter: blur(20px);
+    color: var(--ink);
+    padding: 8px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr auto;
+    gap: 1px;
+    max-width: 980px;
+    box-shadow: 0 30px 60px rgba(8, 21, 42, 0.25);
+    opacity: 0;
+    animation: fadeUp 1.2s var(--ease) 0.8s forwards;
+  }
+  .search-field {
+    padding: 18px 22px;
+    background: var(--paper);
+    position: relative;
+  }
+  .search-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .search-field input, .search-field select {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--navy);
+    outline: none;
+  }
+  .search-btn {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 0 38px;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background 0.4s var(--ease);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .search-btn:hover { background: var(--gold-deep); }
+  .search-btn svg { width: 14px; height: 14px; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-scroll::after {
+    content: '';
+    width: 1px; height: 40px;
+    background: var(--gold-soft);
+    animation: scrollLine 2.4s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleY(0.3); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===================== SECTION HEADERS ===================== */
+  section { padding: 120px 40px; }
+  .container { max-width: 1400px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--gold);
+  }
+  .section-eyebrow.left::after { display: none; }
+
+  .section-title {
+    font-family: var(--serif-display);
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    color: var(--navy);
+    font-weight: 400;
+    margin-bottom: 24px;
+  }
+  .section-title em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold-deep);
+  }
+  .section-lead {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    max-width: 620px;
+    line-height: 1.55;
+  }
+
+  /* ===================== INTRO / MANIFESTO ===================== */
+  .intro {
+    background: var(--paper);
+    text-align: center;
+    padding: 140px 40px 100px;
+    position: relative;
+  }
+  .intro-mark {
+    font-family: var(--serif-display);
+    font-size: 14px;
+    letter-spacing: 0.6em;
+    color: var(--gold-deep);
+    margin-bottom: 40px;
+  }
+  .intro-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.35;
+    color: var(--navy);
+    max-width: 980px;
+    margin: 0 auto 48px;
+  }
+  .intro-quote span {
+    display: inline-block;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 4px;
+  }
+  .intro-divider {
+    width: 1px;
+    height: 60px;
+    background: var(--gold);
+    margin: 0 auto;
+  }
+
+  /* ===================== DESTINOS ===================== */
+  .destinos { background: var(--cream-soft); }
+  .destinos-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 40px;
+    margin-bottom: 70px;
+  }
+  .destinos-nav {
+    display: flex;
+    gap: 28px;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+  .destinos-nav button {
+    color: var(--muted);
+    padding: 8px 0;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s var(--ease);
+    font-weight: 500;
+  }
+  .destinos-nav button.active, .destinos-nav button:hover {
+    color: var(--navy);
+    border-color: var(--gold);
+  }
+
+  .destinos-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 28px;
+  }
+
+  .destino {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--navy);
+  }
+  .destino-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease);
+  }
+  .destino:hover .destino-img { transform: scale(1.08); }
+  .destino::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(8,21,42,0.85) 100%);
+    pointer-events: none;
+  }
+  .destino-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 32px;
+    color: var(--cream);
+    z-index: 2;
+  }
+  .destino-region {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 10px;
+  }
+  .destino-name {
+    font-family: var(--serif-display);
+    font-size: 34px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+  .destino-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    font-family: var(--serif);
+    font-size: 15px;
+  }
+  .destino-price {
+    font-style: italic;
+    color: var(--cream-soft);
+  }
+  .destino-price strong {
+    font-style: normal;
+    color: var(--gold-soft);
+    font-weight: 500;
+    font-size: 20px;
+  }
+  .destino-arrow {
+    width: 38px; height: 38px;
+    border: 1px solid var(--gold-soft);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    transition: all 0.4s var(--ease);
+  }
+  .destino:hover .destino-arrow {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: rotate(-45deg);
+  }
+  .destino-arrow svg { width: 14px; height: 14px; }
+
+  .destino.tall   { grid-column: span 5; height: 640px; }
+  .destino.wide   { grid-column: span 7; height: 640px; }
+  .destino.third  { grid-column: span 4; height: 480px; }
+  .destino.half   { grid-column: span 6; height: 460px; }
+
+  /* ===================== PARALLAX BANNER ===================== */
+  .banner {
+    height: 70vh;
+    min-height: 480px;
+    background:
+      linear-gradient(rgba(8,21,42,0.5), rgba(8,21,42,0.5)),
+      url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=2400&q=80') center/cover fixed no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--cream);
+    padding: 40px;
+    position: relative;
+  }
+  .banner-inner { max-width: 800px; }
+  .banner-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--gold-soft);
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+  .banner-title {
+    font-family: var(--serif-display);
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+  .banner-title em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold-soft);
+    font-weight: 300;
+  }
+  .banner-sub {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 300;
+    color: var(--cream-soft);
+    line-height: 1.55;
+  }
+
+  /* ===================== EXPERIENCIAS ===================== */
+  .experiencias { background: var(--paper); }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 80px;
+    border-top: 1px solid var(--line);
+  }
+  .exp-card {
+    padding: 56px 40px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transition: background 0.5s var(--ease);
+    position: relative;
+  }
+  .exp-card:nth-child(3n) { border-right: none; }
+  .exp-card:hover { background: var(--cream-soft); }
+  .exp-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold-deep);
+    letter-spacing: 0.2em;
+    margin-bottom: 36px;
+  }
+  .exp-icon {
+    width: 56px; height: 56px;
+    margin-bottom: 30px;
+    color: var(--navy);
+  }
+  .exp-title {
+    font-family: var(--serif-display);
+    font-size: 30px;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+  }
+  .exp-desc {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin-bottom: 32px;
+  }
+  .exp-link {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: gap 0.3s var(--ease);
+  }
+  .exp-card:hover .exp-link { gap: 20px; }
+
+  /* ===================== PAQUETES ===================== */
+  .paquetes {
+    background: var(--navy);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .paquetes::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+  .paquetes::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -150px;
+    width: 400px; height: 400px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    opacity: 0.1;
+  }
+  .paquetes .section-title { color: var(--cream); }
+  .paquetes .section-lead { color: var(--cream-soft); opacity: 0.85; }
+
+  .paq-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .paq {
+    background: var(--navy-soft);
+    border: 1px solid rgba(201, 169, 97, 0.2);
+    padding: 0;
+    transition: all 0.5s var(--ease);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .paq:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+  }
+  .paq-img {
+    height: 280px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  .paq-badge {
+    position: absolute;
+    top: 20px; left: 20px;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 8px 16px;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .paq-body { padding: 40px 36px; flex: 1; display: flex; flex-direction: column; }
+  .paq-loc {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 14px;
+  }
+  .paq-title {
+    font-family: var(--serif-display);
+    font-size: 32px;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+  .paq-dur {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold-soft);
+    font-size: 15px;
+    margin-bottom: 22px;
+  }
+  .paq-list {
+    list-style: none;
+    margin-bottom: 28px;
+    flex: 1;
+  }
+  .paq-list li {
+    font-size: 14px;
+    color: var(--cream-soft);
+    padding: 8px 0;
+    padding-left: 22px;
+    position: relative;
+    border-bottom: 1px solid rgba(201,169,97,0.12);
+    opacity: 0.85;
+  }
+  .paq-list li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 10px;
+    top: 12px;
+  }
+  .paq-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    padding-top: 24px;
+    border-top: 1px solid rgba(201,169,97,0.25);
+  }
+  .paq-price-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 4px;
+  }
+  .paq-price {
+    font-family: var(--serif-display);
+    font-size: 36px;
+    color: var(--cream);
+    line-height: 1;
+  }
+  .paq-price small {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--gold-soft);
+    margin-left: 6px;
+    letter-spacing: 0.1em;
+  }
+  .paq-cta {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px 24px;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: all 0.3s var(--ease);
+  }
+  .paq-cta:hover { background: var(--cream); }
+
+  /* ===================== NOSOTROS ===================== */
+  .nosotros { background: var(--paper); }
+  .nos-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+  .nos-img {
+    position: relative;
+    height: 680px;
+  }
+  .nos-img-main {
+    width: 80%;
+    height: 100%;
+    background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80') center/cover;
+  }
+  .nos-img-sub {
+    position: absolute;
+    bottom: -40px; right: 0;
+    width: 55%;
+    height: 320px;
+    background: url('https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80') center/cover;
+    border: 12px solid var(--paper);
+  }
+  .nos-img::before {
+    content: 'W';
+    position: absolute;
+    top: -40px;
+    right: 10%;
+    font-family: var(--serif-display);
+    font-size: 240px;
+    color: var(--gold);
+    opacity: 0.15;
+    line-height: 1;
+    z-index: 0;
+  }
+
+  .nos-content { padding-right: 20px; }
+  .nos-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 50px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 36px 0;
+  }
+  .nos-stat:not(:last-child) { border-right: 1px solid var(--line); }
+  .nos-stat { padding-right: 20px; }
+  .nos-stat-num {
+    font-family: var(--serif-display);
+    font-size: 48px;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .nos-stat-num span { color: var(--gold-deep); }
+  .nos-stat-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nos-signature {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--gold-deep);
+    margin-top: 36px;
+  }
+
+  /* ===================== TESTIMONIOS ===================== */
+  .testimonios {
+    background: var(--cream-soft);
+    text-align: center;
+  }
+  .testi-quote {
+    font-size: 60px;
+    color: var(--gold);
+    font-family: var(--serif-display);
+    line-height: 1;
+    margin-bottom: 32px;
+  }
+  .testi-track {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    min-height: 280px;
+  }
+  .testi {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.8s var(--ease);
+  }
+  .testi.active { opacity: 1; position: relative; }
+  .testi-text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.45;
+    color: var(--navy);
+    margin-bottom: 40px;
+  }
+  .testi-author {
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    font-weight: 600;
+  }
+  .testi-role {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  .testi-dots {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 60px;
+  }
+  .testi-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(14,31,58,0.2);
+    transition: all 0.3s var(--ease);
+  }
+  .testi-dot.active {
+    background: var(--gold);
+    transform: scale(1.4);
+  }
+
+  /* ===================== JOURNAL / BLOG ===================== */
+  .journal { background: var(--paper); }
+  .journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 70px;
+  }
+  .article {
+    cursor: pointer;
+  }
+  .article-img-wrap {
+    overflow: hidden;
+    margin-bottom: 28px;
+    aspect-ratio: 4/5;
+  }
+  .article-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease);
+  }
+  .article:hover .article-img { transform: scale(1.06); }
+  .article-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .article-meta span:not(:last-child)::after {
+    content: '·';
+    margin-left: 16px;
+    color: var(--muted);
+  }
+  .article-title {
+    font-family: var(--serif-display);
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--navy);
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+    transition: color 0.3s var(--ease);
+  }
+  .article:hover .article-title { color: var(--gold-deep); }
+  .article-excerpt {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* ===================== CTA ===================== */
+  .cta-section {
+    background: var(--navy-deep);
+    color: var(--cream);
+    text-align: center;
+    padding: 140px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'WAYGO';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--serif-display);
+    font-size: clamp(180px, 22vw, 380px);
+    color: var(--gold);
+    opacity: 0.05;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .cta-inner { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
+  .cta-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 36px;
+  }
+  .cta-title {
+    font-family: var(--serif-display);
+    font-size: clamp(40px, 5.5vw, 80px);
+    line-height: 1.05;
+    margin-bottom: 28px;
+  }
+  .cta-title em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold-soft);
+    font-weight: 300;
+  }
+  .cta-sub {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--cream-soft);
+    margin-bottom: 48px;
+    line-height: 1.55;
+  }
+  .cta-btns {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 18px 40px;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: all 0.4s var(--ease);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  .btn-primary:hover {
+    background: var(--cream);
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid var(--gold-soft);
+  }
+  .btn-outline:hover {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    background: var(--navy-deep);
+    color: var(--cream);
+    padding: 80px 40px 40px;
+    border-top: 1px solid rgba(201,169,97,0.15);
+  }
+  .foot-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(201,169,97,0.15);
+  }
+  .foot-brand .logo-mark { color: var(--cream); font-size: 36px; }
+  .foot-brand .logo-tag { color: var(--gold-soft); }
+  .foot-tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--cream-soft);
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 320px;
+    opacity: 0.8;
+  }
+  .foot-col h4 {
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .foot-col ul { list-style: none; }
+  .foot-col li {
+    margin-bottom: 12px;
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--cream-soft);
+    opacity: 0.75;
+    transition: all 0.3s var(--ease);
+    cursor: pointer;
+  }
+  .foot-col li:hover { color: var(--gold-soft); opacity: 1; padding-left: 6px; }
+  .foot-news p {
+    font-family: var(--serif);
+    color: var(--cream-soft);
+    opacity: 0.75;
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .news-form {
+    display: flex;
+    border-bottom: 1px solid var(--gold-soft);
+  }
+  .news-form input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--cream);
+    padding: 10px 0;
+    font-family: var(--serif);
+    font-size: 15px;
+    outline: none;
+  }
+  .news-form input::placeholder { color: rgba(244,238,228,0.5); }
+  .news-form button {
+    color: var(--gold-soft);
+    font-size: 18px;
+    padding: 0 8px;
+    transition: color 0.3s var(--ease);
+  }
+  .news-form button:hover { color: var(--cream); }
+
+  .foot-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream-soft);
+    opacity: 0.6;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .foot-social { display: flex; gap: 24px; }
+  .foot-social a {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,169,97,0.3);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    transition: all 0.3s var(--ease);
+  }
+  .foot-social a:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy);
+  }
+  .foot-social svg { width: 14px; height: 14px; }
+
+  /* ===================== REVEAL ANIMATIONS ===================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s var(--ease), transform 1s var(--ease);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 1024px) {
+    section { padding: 90px 30px; }
+    .nav-inner { padding: 20px 30px; grid-template-columns: 1fr 1fr; }
+    .nav-left { display: none; }
+    .topbar-inner { padding: 0 30px; }
+
+    .search { grid-template-columns: 1fr 1fr; }
+    .search-btn { grid-column: span 2; padding: 18px; }
+
+    .destinos-grid { grid-template-columns: 1fr; }
+    .destino.tall, .destino.wide, .destino.third, .destino.half {
+      grid-column: span 1; height: 420px;
+    }
+
+    .exp-grid, .paq-grid, .journal-grid { grid-template-columns: 1fr; }
+    .exp-card { border-right: none; }
+
+    .nos-grid { grid-template-columns: 1fr; gap: 60px; }
+    .nos-img { height: 500px; }
+
+    .foot-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .foot-bottom { flex-direction: column; text-align: center; }
+
+    .banner { background-attachment: scroll; }
+  }
+
+  @media (max-width: 640px) {
+    section { padding: 70px 20px; }
+    .topbar-links { display: none; }
+    .topbar-inner { justify-content: center; padding: 0 20px; }
+    .nav-inner { padding: 16px 20px; }
+    .hero-inner { padding: 60px 20px; }
+    .hero { min-height: 88vh; }
+    .destinos-header { grid-template-columns: 1fr; }
+    .destinos-nav { flex-wrap: wrap; gap: 16px; }
+    .foot-inner { grid-template-columns: 1fr; gap: 36px; }
+    .nos-stats { grid-template-columns: 1fr; gap: 24px; }
+    .nos-stat { padding-right: 0; border-right: none !important; }
+    .cta-btns { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-msg">✦ Diseñamos viajes a medida desde Argentina al mundo</div>
+    <div class="topbar-links">
+      <a href="#">ES / EN</a>
+      <a href="#">+54 9 11 0000 0000</a>
+      <a href="#">hola@waygo.com</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="#destinos">Destinos</a>
+      <a href="#experiencias">Experiencias</a>
+      <a href="#paquetes">Paquetes</a>
+      <a href="#journal">Journal</a>
+    </div>
+    <a href="#" class="logo">
+      <div class="logo-mark">WAYGO</div>
+      <div class="logo-tag">Experiencias que conectan</div>
+    </a>
+    <div class="nav-right">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto" class="nav-cta">Reservar</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Travel Atelier · Est. 2026</div>
+    <h1 class="hero-title">
+      El arte de<br><em>viajar bien</em>
+    </h1>
+    <p class="hero-sub">
+      Itinerarios curados para viajeros que buscan más que un destino.
+      Diseñamos experiencias irrepetibles, con la calma del detalle y la pasión del oficio.
+    </p>
+
+    <form class="search" onsubmit="event.preventDefault(); alert('Búsqueda enviada — un asesor WAYGO te contactará en breve.');">
+      <div class="search-field">
+        <div class="search-label">Destino</div>
+        <input type="text" placeholder="¿A dónde soñás ir?" />
+      </div>
+      <div class="search-field">
+        <div class="search-label">Check-in</div>
+        <input type="text" placeholder="Seleccionar" onfocus="this.type='date'" onblur="this.type='text'" />
+      </div>
+      <div class="search-field">
+        <div class="search-label">Check-out</div>
+        <input type="text" placeholder="Seleccionar" onfocus="this.type='date'" onblur="this.type='text'" />
+      </div>
+      <div class="search-field">
+        <div class="search-label">Pasajeros</div>
+        <select>
+          <option>1 adulto</option>
+          <option selected>2 adultos</option>
+          <option>3 adultos</option>
+          <option>4 adultos</option>
+          <option>Familia</option>
+        </select>
+      </div>
+      <button class="search-btn" type="submit">
+        Explorar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </form>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ===================== INTRO / MANIFESTO ===================== -->
+<section class="intro">
+  <div class="container">
+    <div class="intro-mark reveal">— W —</div>
+    <p class="intro-quote reveal">
+      No vendemos viajes. Curamos <span>momentos</span> que vas a recordar
+      por el resto de tu vida, en los lugares más extraordinarios del planeta.
+    </p>
+    <div class="intro-divider reveal"></div>
+  </div>
+</section>
+
+<!-- ===================== DESTINOS ===================== -->
+<section class="destinos" id="destinos">
+  <div class="container">
+    <div class="destinos-header reveal">
+      <div>
+        <div class="section-eyebrow">El mundo, curado</div>
+        <h2 class="section-title">Destinos <em>extraordinarios</em></h2>
+      </div>
+      <div class="destinos-nav">
+        <button class="active" data-filter="all">Todos</button>
+        <button data-filter="ar">Argentina</button>
+        <button data-filter="eu">Europa</button>
+        <button data-filter="am">América</button>
+        <button data-filter="as">Asia</button>
+      </div>
+    </div>
+
+    <div class="destinos-grid">
+      <article class="destino tall reveal" data-region="ar">
+        <img class="destino-img" src="https://images.unsplash.com/photo-1552751753-0fc84ae5b6c8?auto=format&fit=crop&w=1200&q=80" alt="Patagonia" />
+        <div class="destino-content">
+          <div class="destino-region">Argentina · Sur</div>
+          <h3 class="destino-name">Patagonia</h3>
+          <div class="destino-meta">
+            <div class="destino-price">Desde <strong>USD 1.890</strong></div>
+            <div class="destino-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="destino wide reveal" data-region="eu">
+        <img class="destino-img" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1600&q=80" alt="París" />
+        <div class="destino-content">
+          <div class="destino-region">Europa · Francia</div>
+          <h3 class="destino-name">París</h3>
+          <div class="destino-meta">
+            <div class="destino-price">Desde <strong>USD 2.450</strong></div>
+            <div class="destino-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="destino third reveal" data-region="as">
+        <img class="destino-img" src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1000&q=80" alt="Kioto" />
+        <div class="destino-content">
+          <div class="destino-region">Asia · Japón</div>
+          <h3 class="destino-name">Kioto</h3>
+          <div class="destino-meta">
+            <div class="destino-price">Desde <strong>USD 3.180</strong></div>
+            <div class="destino-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="destino third reveal" data-region="ar">
+        <img class="destino-img" src="https://images.unsplash.com/photo-1556918936-3e73b945d24f?auto=format&fit=crop&w=1000&q=80" alt="Cataratas" />
+        <div class="destino-content">
+          <div class="destino-region">Argentina · Norte</div>
+          <h3 class="destino-name">Iguazú</h3>
+          <div class="destino-meta">
+            <div class="destino-price">Desde <strong>USD 890</strong></div>
+            <div class="destino-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="destino third reveal" data-region="eu">
+        <img class="destino-img" src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=1000&q=80" alt="Venecia" />
+        <div class="destino-content">
+          <div class="destino-region">Europa · Italia</div>
+          <h3 class="destino-name">Venecia</h3>
+          <div class="destino-meta">
+            <div class="destino-price">Desde <strong>USD 2.190</strong></div>
+            <div class="destino-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="destino half reveal" data-region="am">
+        <img class="destino-img" src="https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?auto=format&fit=crop&w=1200&q=80" alt="México" />
+        <div class="destino-content">
+          <div class="destino-region">América · México</div>
+          <h3 class="destino-name">Riviera Maya</h3>
+          <div class="destino-meta">
+            <div class="destino-price">Desde <strong>USD 1.580</strong></div>
+            <div class="destino-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="destino half reveal" data-region="eu">
+        <img class="destino-img" src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80" alt="Santorini" />
+        <div class="destino-content">
+          <div class="destino-region">Europa · Grecia</div>
+          <h3 class="destino-name">Santorini</h3>
+          <div class="destino-meta">
+            <div class="destino-price">Desde <strong>USD 2.890</strong></div>
+            <div class="destino-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARALLAX BANNER ===================== -->
+<section class="banner">
+  <div class="banner-inner">
+    <div class="banner-eyebrow">Nuestra filosofía</div>
+    <h2 class="banner-title">
+      Viajar no es moverse.<br>
+      <em>Es transformarse.</em>
+    </h2>
+    <p class="banner-sub">
+      Cada itinerario es una obra de autor. Diseñado con criterio, ejecutado con precisión,
+      vivido con intensidad.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCIAS ===================== -->
+<section class="experiencias" id="experiencias">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Servicios</div>
+      <h2 class="section-title">Cómo <em>trabajamos</em></h2>
+      <p class="section-lead">
+        Seis maneras de viajar con WAYGO. Cada una pensada para un tipo distinto
+        de viajero, todas con el mismo nivel de cuidado.
+      </p>
+    </div>
+
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <div class="exp-num">— Nº 01 —</div>
+        <svg class="exp-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="32" cy="32" r="24"/>
+          <path d="M8 32h48M32 8c8 8 8 40 0 48M32 8c-8 8-8 40 0 48"/>
+        </svg>
+        <h3 class="exp-title">Viajes a medida</h3>
+        <p class="exp-desc">Diseñamos tu itinerario de cero, con vos. Cada vuelo, cada hotel, cada cena, pensado para tu viaje y nadie más.</p>
+        <a href="#" class="exp-link">Conocer más →</a>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-num">— Nº 02 —</div>
+        <svg class="exp-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M12 28l20-16 20 16v24H12z"/>
+          <path d="M26 52V36h12v16"/>
+        </svg>
+        <h3 class="exp-title">Hotelería boutique</h3>
+        <p class="exp-desc">Curamos hoteles con historia, alma y carácter. Casonas, refugios, ryokans, paradores. Nada de cadenas anónimas.</p>
+        <a href="#" class="exp-link">Conocer más →</a>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-num">— Nº 03 —</div>
+        <svg class="exp-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M16 20l16-12 16 12v32H16z"/>
+          <circle cx="32" cy="32" r="6"/>
+        </svg>
+        <h3 class="exp-title">Luna de miel</h3>
+        <p class="exp-desc">El viaje que arranca un capítulo. Lo planificamos con la misma emoción con la que lo van a vivir.</p>
+        <a href="#" class="exp-link">Conocer más →</a>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-num">— Nº 04 —</div>
+        <svg class="exp-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M8 48l16-32 8 16 8-8 16 24z"/>
+          <circle cx="48" cy="16" r="4"/>
+        </svg>
+        <h3 class="exp-title">Aventura curada</h3>
+        <p class="exp-desc">Trekking en Patagonia, safaris en Tanzania, esquí en los Alpes. Adrenalina con todo bajo control.</p>
+        <a href="#" class="exp-link">Conocer más →</a>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-num">— Nº 05 —</div>
+        <svg class="exp-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="32" cy="20" r="8"/>
+          <path d="M16 56c0-12 8-20 16-20s16 8 16 20"/>
+        </svg>
+        <h3 class="exp-title">Grupos privados</h3>
+        <p class="exp-desc">Viajes para amigos, familias o equipos. Logística impecable, todos los detalles cubiertos, todos disfrutando.</p>
+        <a href="#" class="exp-link">Conocer más →</a>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-num">— Nº 06 —</div>
+        <svg class="exp-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M12 32c4-12 16-20 20-20s16 8 20 20-16 20-20 20-16-8-20-20z"/>
+          <circle cx="32" cy="32" r="6"/>
+        </svg>
+        <h3 class="exp-title">Experiencias gastronómicas</h3>
+        <p class="exp-desc">Mesas con estrellas, mercados secretos, bodegas familiares. Viajes para los que viajan a comer.</p>
+        <a href="#" class="exp-link">Conocer más →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAQUETES ===================== -->
+<section class="paquetes" id="paquetes">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Selección WAYGO</div>
+      <h2 class="section-title">Paquetes <em>signature</em></h2>
+      <p class="section-lead">
+        Tres viajes diseñados desde cero por nuestro equipo. Listos para reservar
+        o como punto de partida para crear el tuyo.
+      </p>
+    </div>
+
+    <div class="paq-grid">
+      <article class="paq reveal">
+        <div class="paq-img" style="background-image: url('https://images.unsplash.com/photo-1526307706714-0fcb2838279f?auto=format&fit=crop&w=1000&q=80')">
+          <div class="paq-badge">Más reservado</div>
+        </div>
+        <div class="paq-body">
+          <div class="paq-loc">Argentina · Patagonia</div>
+          <h3 class="paq-title">Sur Profundo</h3>
+          <div class="paq-dur">— 8 días, 7 noches —</div>
+          <ul class="paq-list">
+            <li>Vuelos directos Buenos Aires · Bariloche</li>
+            <li>Hotel boutique sobre el Nahuel Huapi</li>
+            <li>Trekking guiado al Cerro Tronador</li>
+            <li>Navegación privada a Isla Victoria</li>
+            <li>Cena de despedida con maridaje patagónico</li>
+            <li>Asistencia 24/7 durante todo el viaje</li>
+          </ul>
+          <div class="paq-foot">
+            <div>
+              <div class="paq-price-label">Desde</div>
+              <div class="paq-price">$1.890<small>USD</small></div>
+            </div>
+            <button class="paq-cta" onclick="window.location.href='#contacto'">Reservar</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="paq reveal">
+        <div class="paq-img" style="background-image: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=80')">
+          <div class="paq-badge">Premium</div>
+        </div>
+        <div class="paq-body">
+          <div class="paq-loc">Europa · Francia + Italia</div>
+          <h3 class="paq-title">Grand Tour Europeo</h3>
+          <div class="paq-dur">— 14 días, 13 noches —</div>
+          <ul class="paq-list">
+            <li>París, Florencia, Roma, Costa Amalfitana</li>
+            <li>Hoteles 5★ con vistas seleccionadas</li>
+            <li>Tren de alta velocidad entre ciudades</li>
+            <li>Tour privado al Louvre fuera de horario</li>
+            <li>Clase de cocina en Toscana</li>
+            <li>Día completo en Capri con barco privado</li>
+          </ul>
+          <div class="paq-foot">
+            <div>
+              <div class="paq-price-label">Desde</div>
+              <div class="paq-price">$4.890<small>USD</small></div>
+            </div>
+            <button class="paq-cta" onclick="window.location.href='#contacto'">Reservar</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="paq reveal">
+        <div class="paq-img" style="background-image: url('https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1000&q=80')">
+          <div class="paq-badge">Exclusivo</div>
+        </div>
+        <div class="paq-body">
+          <div class="paq-loc">Asia · Japón</div>
+          <h3 class="paq-title">Japón Esencial</h3>
+          <div class="paq-dur">— 12 días, 11 noches —</div>
+          <ul class="paq-list">
+            <li>Tokio, Kioto, Hakone, Osaka</li>
+            <li>Ryokan tradicional con onsen privado</li>
+            <li>Japan Rail Pass en primera clase</li>
+            <li>Ceremonia del té con maestra local</li>
+            <li>Cena kaiseki en restaurante con estrella</li>
+            <li>Guía bilingüe en cada ciudad</li>
+          </ul>
+          <div class="paq-foot">
+            <div>
+              <div class="paq-price-label">Desde</div>
+              <div class="paq-price">$5.490<small>USD</small></div>
+            </div>
+            <button class="paq-cta" onclick="window.location.href='#contacto'">Reservar</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NOSOTROS ===================== -->
+<section class="nosotros" id="nosotros">
+  <div class="container">
+    <div class="nos-grid">
+      <div class="nos-img reveal">
+        <div class="nos-img-main"></div>
+        <div class="nos-img-sub"></div>
+      </div>
+      <div class="nos-content reveal">
+        <div class="section-eyebrow left">— La casa</div>
+        <h2 class="section-title">El oficio de<br><em>diseñar viajes</em></h2>
+        <p class="section-lead" style="margin-bottom: 24px;">
+          Fundamos WAYGO con una idea simple: los mejores viajes no se compran,
+          se construyen. Con tiempo, con criterio, con cariño por el detalle.
+        </p>
+        <p style="font-family: var(--serif); font-size: 17px; color: var(--ink-soft); line-height: 1.65;">
+          Trabajamos con una red de operadores y hoteleros seleccionados a lo largo
+          de los años. Conocemos los lugares antes de venderlos. Te recomendamos
+          lo que recomendaríamos a un amigo. Y estamos disponibles antes, durante
+          y después de tu viaje.
+        </p>
+
+        <div class="nos-stats">
+          <div class="nos-stat">
+            <div class="nos-stat-num">+<span>500</span></div>
+            <div class="nos-stat-label">Viajeros felices</div>
+          </div>
+          <div class="nos-stat">
+            <div class="nos-stat-num"><span>42</span></div>
+            <div class="nos-stat-label">Destinos curados</div>
+          </div>
+          <div class="nos-stat">
+            <div class="nos-stat-num"><span>98</span>%</div>
+            <div class="nos-stat-label">Vuelven a viajar</div>
+          </div>
+        </div>
+
+        <div class="nos-signature">— Florencia, fundadora</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIOS ===================== -->
+<section class="testimonios">
+  <div class="container">
+    <div class="reveal">
+      <div class="testi-quote">"</div>
+      <div class="testi-track" id="testiTrack">
+        <div class="testi active">
+          <p class="testi-text">Nunca había sentido que un viaje fuera realmente mío. Florencia armó nuestra luna de miel en Italia hasta el último detalle. No tuvimos que pensar en nada.</p>
+          <div class="testi-author">María & Tomás</div>
+          <div class="testi-role">Luna de miel · Italia 2026</div>
+        </div>
+        <div class="testi">
+          <p class="testi-text">El nivel de cuidado es absurdo. Tres llamadas previas, un dossier impreso, asistencia en tiempo real desde Tokio. WAYGO no vende viajes, vende tranquilidad.</p>
+          <div class="testi-author">Diego R.</div>
+          <div class="testi-role">Viaje familiar · Japón 2026</div>
+        </div>
+        <div class="testi">
+          <p class="testi-text">Patagonia con WAYGO fue otra cosa. Los lugares que eligieron, los guías que conseguieron, el ritmo del itinerario. Un viaje de autor.</p>
+          <div class="testi-author">Clara M.</div>
+          <div class="testi-role">Aventura · Patagonia 2025</div>
+        </div>
+      </div>
+      <div class="testi-dots">
+        <div class="testi-dot active" data-i="0"></div>
+        <div class="testi-dot" data-i="1"></div>
+        <div class="testi-dot" data-i="2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== JOURNAL ===================== -->
+<section class="journal" id="journal">
+  <div class="container">
+    <div class="reveal" style="margin-bottom: 0;">
+      <div class="section-eyebrow">Journal</div>
+      <h2 class="section-title">Diario de <em>viaje</em></h2>
+      <p class="section-lead">
+        Crónicas, recomendaciones, listas, secretos. Todo lo que aprendimos en el camino.
+      </p>
+    </div>
+
+    <div class="journal-grid">
+      <article class="article reveal">
+        <div class="article-img-wrap">
+          <img class="article-img" src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80" alt="Carry-on" />
+        </div>
+        <div class="article-meta">
+          <span>Guía</span><span>05 min</span>
+        </div>
+        <h3 class="article-title">El arte de viajar con carry-on, sin renunciar a nada</h3>
+        <p class="article-excerpt">Una lista repensada, probada en 12 viajes, para entrar a cualquier vuelo con un solo bolso y todo lo necesario.</p>
+      </article>
+
+      <article class="article reveal">
+        <div class="article-img-wrap">
+          <img class="article-img" src="https://images.unsplash.com/photo-1547483238-fab280308b0d?auto=format&fit=crop&w=900&q=80" alt="Patagonia" />
+        </div>
+        <div class="article-meta">
+          <span>Destino</span><span>08 min</span>
+        </div>
+        <h3 class="article-title">Patagonia en otoño: el secreto mejor guardado del sur</h3>
+        <p class="article-excerpt">Cuándo ir, dónde dormir, qué evitar. Una semana en El Chaltén lejos de la temporada alta.</p>
+      </article>
+
+      <article class="article reveal">
+        <div class="article-img-wrap">
+          <img class="article-img" src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=80" alt="Mesa" />
+        </div>
+        <div class="article-meta">
+          <span>Gastronomía</span><span>06 min</span>
+        </div>
+        <h3 class="article-title">12 mesas para reservar antes de morir (literalmente)</h3>
+        <p class="article-excerpt">Restaurantes que requieren meses de anticipación, ordenados por nivel de obsesión. Spoiler: vale cada espera.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta-section" id="contacto">
+  <div class="cta-inner">
+    <div class="cta-eyebrow reveal">— Empezá tu viaje —</div>
+    <h2 class="cta-title reveal">¿Listos para<br><em>el próximo destino?</em></h2>
+    <p class="cta-sub reveal">
+      Contanos a dónde soñás ir. Un asesor WAYGO va a contactarte en menos de
+      24 horas para diseñar tu viaje, sin compromiso.
+    </p>
+    <div class="cta-btns reveal">
+      <a href="https://wa.me/5491100000000" class="btn btn-primary">
+        Escribir por WhatsApp
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="https://instagram.com" class="btn btn-outline">Seguir en Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <div class="logo-mark">WAYGO</div>
+      <div class="logo-tag">Experiencias que conectan</div>
+      <p class="foot-tagline">
+        Diseñamos viajes a medida desde Buenos Aires al mundo.
+        Cada itinerario, una obra de autor.
+      </p>
+    </div>
+
+    <div class="foot-col">
+      <h4>Navegar</h4>
+      <ul>
+        <li>Destinos</li>
+        <li>Experiencias</li>
+        <li>Paquetes</li>
+        <li>Journal</li>
+        <li>Nosotros</li>
+      </ul>
+    </div>
+
+    <div class="foot-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li>hola@waygo.com</li>
+        <li>+54 9 11 0000 0000</li>
+        <li>Buenos Aires, Argentina</li>
+        <li>Lun · Sáb / 10–19 h</li>
+      </ul>
+    </div>
+
+    <div class="foot-col foot-news">
+      <h4>Newsletter</h4>
+      <p>Una vez por mes. Destinos, ofertas seleccionadas y crónicas de viaje. Sin spam.</p>
+      <form class="news-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('¡Gracias por suscribirte!');">
+        <input type="email" placeholder="Tu email" required />
+        <button type="submit">→</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="foot-bottom">
+    <div>© 2026 WAYGO Travel Agency · Todos los derechos reservados</div>
+    <div class="foot-social">
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+      </a>
+      <a href="#" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.8c-1.3 0-2.5-.5-3.4-1.4-.9-.9-1.4-2.1-1.4-3.4h-3v13.5c0 1.5-1.2 2.7-2.7 2.7s-2.7-1.2-2.7-2.7 1.2-2.7 2.7-2.7c.3 0 .5 0 .8.1V9.7c-.3 0-.5-.1-.8-.1-3.2 0-5.7 2.6-5.7 5.7s2.6 5.7 5.7 5.7 5.7-2.6 5.7-5.7V9.4c1.2.9 2.7 1.4 4.3 1.4v-3c-.2.1-.4 0-.5 0z"/></svg>
+      </a>
+      <a href="#" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21l1.65-3.8a9 9 0 113.4 3.45L3 21"/><path d="M9 10a.5.5 0 001 0V9a.5.5 0 00-1 0v1a5 5 0 005 5h1a.5.5 0 000-1h-1a.5.5 0 000 1"/></svg>
+      </a>
+      <a href="#" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== NAV SCROLL =====
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ===== REVEAL ON SCROLL =====
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ===== DESTINOS FILTER =====
+  const filterBtns = document.querySelectorAll('.destinos-nav button');
+  const destinos = document.querySelectorAll('.destino');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      destinos.forEach(d => {
+        const show = (f === 'all' || d.dataset.region === f);
+        d.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // ===== TESTIMONIOS SLIDER =====
+  const testis = document.querySelectorAll('.testi');
+  const dots = document.querySelectorAll('.testi-dot');
+  let curT = 0;
+  function showT(i) {
+    testis.forEach(t => t.classList.remove('active'));
+    dots.forEach(d => d.classList.remove('active'));
+    testis[i].classList.add('active');
+    dots[i].classList.add('active');
+    curT = i;
+  }
+  dots.forEach(d => d.addEventListener('click', () => showT(parseInt(d.dataset.i))));
+  setInterval(() => showT((curT + 1) % testis.length), 6000);
+
+  // ===== SMOOTH ANCHOR =====
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
